@@ -316,7 +316,7 @@ export const sendVerificationEmail = async (user, verificationToken) => {
     const fromEmail = process.env.SMTP_FROM_EMAIL || 'noreply@pingpilot.com';
 
     // Create verification link
-    const verificationLink = `${process.env.FRONTEND_URL || 'http://pingpilott.vercel.app'}/auth/verify-email?token=${verificationToken}&userId=${user.id}`;
+    const verificationLink = `${process.env.FRONTEND_URL || 'https://pingpilot2.onrender.com'}/auth/verify-email?token=${verificationToken}&userId=${user.id}`;
 
     const info = await mailer.sendMail({
       from: `"Ping Pilot" <${fromEmail}>`,
@@ -371,7 +371,7 @@ export const sendPasswordResetEmail = async (user, resetToken) => {
     const fromEmail = process.env.SMTP_FROM_EMAIL || 'noreply@pingpilot.com';
 
     // Create reset link
-    const resetLink = `${process.env.FRONTEND_URL || 'http://pingpilott.vercel.app'}/auth/reset-password?token=${resetToken}&userId=${user.id}`;
+    const resetLink = `${process.env.FRONTEND_URL || 'https://pingpilot2.onrender.com'}/auth/reset-password?token=${resetToken}&userId=${user.id}`;
 
     const info = await mailer.sendMail({
       from: `"Ping Pilot" <${fromEmail}>`,
@@ -455,7 +455,7 @@ export const sendSupportNotificationEmail = async (ticket, user) => {
               ${esc(ticket.description).replace(/\n/g, '<br>')}
             </div>
             <div style="text-align: center; margin: 30px 0;">
-              <a href="${process.env.FRONTEND_URL || 'http://pingpilott.vercel.app'}/admin/support/tickets/${ticket._id}" 
+              <a href="${process.env.FRONTEND_URL || 'https://pingpilot2.onrender.com'}/admin/support/tickets/${ticket._id}" 
                  style="display: inline-block; padding: 10px 20px; background-color: #1D4ED8; color: white; text-decoration: none; border-radius: 5px; font-weight: bold;">
                 View Ticket
               </a>
@@ -521,7 +521,7 @@ export const sendResponseNotificationEmail = async (ticket, user, isToAdmin) => 
               ${esc(latestResponse.message).replace(/\n/g, '<br>')}
             </div>
             <div style="text-align: center; margin: 30px 0;">
-              <a href="${process.env.FRONTEND_URL || 'http://pingpilott.vercel.app'}/${isToAdmin ? 'admin/' : ''}support/tickets/${ticket._id}" 
+              <a href="${process.env.FRONTEND_URL || 'https://pingpilot2.onrender.com'}/${isToAdmin ? 'admin/' : ''}support/tickets/${ticket._id}" 
                  style="display: inline-block; padding: 10px 20px; background-color: #1D4ED8; color: white; text-decoration: none; border-radius: 5px; font-weight: bold;">
                 View Ticket
               </a>
@@ -557,7 +557,7 @@ export const sendTrialEndedEmail = async (user, servers) => {
 
   try {
     const fromEmail = process.env.SMTP_FROM_EMAIL || 'noreply@pingpilot.com';
-    const upgradeLink = `${process.env.FRONTEND_URL || 'http://pingpilott.vercel.app'}/subscription`;
+    const upgradeLink = `${process.env.FRONTEND_URL || 'https://pingpilot2.onrender.com'}/subscription`;
     const many = servers.length > 1;
     const list = servers
       .map((server) => `<li><strong>${esc(server.name)}</strong> (${esc(maskCredentials(server.url))})</li>`)
