@@ -336,6 +336,8 @@ const mockPublicData = (t, { pageDoc = page, owner = { role: 'user', subscriptio
 };
 
 test('a stranger gets a published page, built from the database once and then cached for a minute', async (t) => {
+    // the fake uptime rows are dated around NOW, so the handler's clock must be too
+    t.mock.method(Date, 'now', () => NOW);
     const { find, serverFind } = mockPublicData(t);
     const cache = memoryCache();
     const { getPublicStatus } = createStatusPageHandlers({ cache });
